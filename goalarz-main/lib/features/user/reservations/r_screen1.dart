@@ -1,0 +1,152 @@
+import 'package:flutter/material.dart';
+import 'package:goalarz/features/user/reservations/reservation_details_screen.dart';
+
+import '../market_place/custom_recently_card.dart';
+
+class RScreen1 extends StatelessWidget {
+  const RScreen1({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      physics: const BouncingScrollPhysics(),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          Container(
+            decoration: BoxDecoration(
+              color: const Color(0xffbeedd2),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            padding: const EdgeInsets.symmetric(vertical: 20, horizontal: 16),
+            child: Column(
+              children: [
+                Text(
+                  "The next reservation:",
+                  style: const TextStyle(
+                    fontFamily: 'Delight',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 22,
+                    color: Color(0xff025939),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                CustomRecentlyCard(
+                  imgPath: "assets/images/elnasr.png",
+                  title: "El Nasr Sporting Club",
+                  day: "Monday - 15 December 2025",
+                  color: const Color(0xffe5fcef),
+                  children: [
+                    Container(
+                      decoration: BoxDecoration(
+                        color: const Color(0xffd5f5e3),
+                        border: Border.all(color: const Color(0xff07F26D)),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      padding: const EdgeInsets.all(12),
+                      child: const Center(
+                        child: Text(
+                          "12:00 PM - 3:00 PM",
+                          style: TextStyle(
+                            fontSize: 16,
+                            color: Color(0xff025939),
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                    ),
+                    const Divider(color: Color(0xffE0E0E0)),
+                    TextButton(
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const ReservationDetailsScreen(),
+                          ),
+                        );
+                      },
+                      child: const Text(
+                        "View Details",
+                        style: TextStyle(
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                          color: Colors.black,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 30),
+          Text(
+            "Later this month",
+            style: const TextStyle(
+              fontFamily: 'Delight',
+              fontWeight: FontWeight.w600,
+              fontSize: 22,
+              color: Color(0xff025939),
+            ),
+          ),
+          const SizedBox(height: 20),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Column(
+              children: List.generate(3, (index) {
+                return Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: CustomRecentlyCard(
+                    imgPath: "assets/images/elnasr.png",
+                    title: "El Nasr Sporting Club",
+                    day: "Monday - 15 December 2025",
+                    color: const Color(0xffe5fcef),
+                    children: [
+                      Container(
+                        decoration: BoxDecoration(
+                          color: const Color(0xffd5f5e3),
+                          border: Border.all(color: const Color(0xff07F26D)),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        padding: const EdgeInsets.all(12),
+                        child: const Center(
+                          child: Text(
+                            "12:00 PM - 3:00 PM",
+                            style: TextStyle(
+                              fontSize: 16,
+                              color: Color(0xff025939),
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ),
+                      const Divider(color: Color(0xffE0E0E0)),
+                      TextButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => const ReservationDetailsScreen(),
+                            ),
+                          );
+                        },
+                        child: const Text(
+                          "View Details",
+                          style: TextStyle(
+                            fontSize: 14,
+                            fontWeight: FontWeight.w600,
+                            color: Colors.black,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              }),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
